@@ -12,8 +12,8 @@ body {
 }
 
 body {
-  background-color: #08152C;
-  color: #F5F1E8;
+  background-color: #132A52;
+  color: #F8F5EE;
   font-feature-settings: "ss01", "cv11", "cv02";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -21,8 +21,8 @@ body {
 }
 
 ::selection {
-  background: rgba(212, 175, 92, 0.35);
-  color: #F5F1E8;
+  background: rgba(224, 183, 94, 0.38);
+  color: #F8F5EE;
 }
 
 textarea,
@@ -39,15 +39,15 @@ input {
   background:
     radial-gradient(
       ellipse 90% 60% at 50% -10%,
-      rgba(212, 175, 92, 0.10),
+      rgba(224, 183, 94, 0.12),
       transparent 60%
     ),
     radial-gradient(
       ellipse 80% 50% at 10% 100%,
-      rgba(11, 31, 58, 0.6),
+      rgba(41, 77, 128, 0.55),
       transparent 60%
     ),
-    linear-gradient(to bottom, #08152C 0%, #050E20 100%);
+    linear-gradient(to bottom, #16305C 0%, #0E2246 100%);
 }
 
 /* Subtle dot grid for command-center density */
@@ -58,7 +58,7 @@ input {
   pointer-events: none;
   z-index: -1;
   background-image: radial-gradient(
-    rgba(245, 241, 232, 0.035) 1px,
+    rgba(238, 242, 250, 0.045) 1px,
     transparent 1px
   );
   background-size: 28px 28px;
@@ -75,8 +75,8 @@ input {
 .smc-prose pre {
   white-space: pre-wrap;
   word-break: break-word;
-  background: rgba(8, 21, 44, 0.6);
-  border: 1px solid rgba(245, 241, 232, 0.08);
+  background: rgba(13, 32, 68, 0.55);
+  border: 1px solid rgba(238, 242, 250, 0.14);
   border-radius: 0.5rem;
   padding: 0.75rem 1rem;
   font-size: 0.85rem;

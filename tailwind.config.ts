@@ -19,28 +19,28 @@ const config: Config = {
       },
       colors: {
         smc: {
-          // Canvas / surfaces
-          canvas: "#08152C",
-          canvasDeep: "#050E20",
-          surface: "#0E2147",
-          surfaceRaised: "#142A56",
-          surfaceMuted: "#0B1B3B",
-          // Lines
-          line: "rgba(245, 241, 232, 0.07)",
-          lineStrong: "rgba(245, 241, 232, 0.14)",
-          lineGold: "rgba(212, 175, 92, 0.22)",
-          lineGoldStrong: "rgba(212, 175, 92, 0.42)",
-          // Cream text
-          cream: "#F5F1E8",
-          creamMuted: "rgba(245, 241, 232, 0.72)",
-          creamFaint: "rgba(245, 241, 232, 0.48)",
-          creamDim: "rgba(245, 241, 232, 0.28)",
-          // Gold
-          gold: "#D4AF5C",
-          goldBright: "#E8C575",
-          goldDeep: "#A98425",
-          goldSoft: "rgba(212, 175, 92, 0.12)",
-          goldGlow: "rgba(212, 175, 92, 0.28)",
+          // Canvas / surfaces — lighter navy for readability, still clearly navy
+          canvas: "#132A52",
+          canvasDeep: "#0D2044",
+          surface: "#20406E",
+          surfaceRaised: "#294D80",
+          surfaceMuted: "#1A3560",
+          // Lines — stronger so cards/borders separate from the background
+          line: "rgba(238, 242, 250, 0.14)",
+          lineStrong: "rgba(238, 242, 250, 0.26)",
+          lineGold: "rgba(224, 183, 94, 0.32)",
+          lineGoldStrong: "rgba(224, 183, 94, 0.52)",
+          // Cream text — brighter for contrast
+          cream: "#F8F5EE",
+          creamMuted: "rgba(248, 245, 238, 0.88)",
+          creamFaint: "rgba(248, 245, 238, 0.66)",
+          creamDim: "rgba(248, 245, 238, 0.48)",
+          // Gold — brightened so it stays legible as an accent, not low-contrast text
+          gold: "#E0B75E",
+          goldBright: "#F0CD82",
+          goldDeep: "#B8912F",
+          goldSoft: "rgba(224, 183, 94, 0.14)",
+          goldGlow: "rgba(224, 183, 94, 0.30)",
           // Heritage navy (used in shield + buttons)
           brand: "#0B1F3A",
           brandDeep: "#071632",

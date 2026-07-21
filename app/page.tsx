@@ -75,6 +75,7 @@ export default function Page() {
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [selectedQuick, setSelectedQuick] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const responseAreaRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -82,6 +83,17 @@ export default function Page() {
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
+
+  // Return focus to the query field once a request finishes (success, error,
+  // or reset-triggered abort). The textarea is disabled mid-request, so we
+  // wait for the streaming→idle transition when it becomes focusable again.
+  const wasStreaming = useRef(false);
+  useEffect(() => {
+    if (wasStreaming.current && !isStreaming) {
+      inputRef.current?.focus();
+    }
+    wasStreaming.current = isStreaming;
+  }, [isStreaming]);
 
   const canSend = input.trim().length > 0 && !isStreaming;
 
@@ -152,17 +164,16 @@ export default function Page() {
         }
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") {
-          setError("Query cancelled.");
+          // Aborts only happen via Reset, which clears everything itself —
+          // stay silent so no stale error flashes on a cleared form.
         } else {
-          const message = err instanceof Error ? err.message : String(err);
-          setError(message);
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === assistantId && m.content.length === 0
-                ? { ...m, content: `[Could not generate a response: ${message}]` }
-                : m,
-            ),
-          );
+          const raw = err instanceof Error ? err.message : String(err);
+          const message = /[.!?]$/.test(raw.trim()) ? raw.trim() : `${raw.trim()}.`;
+          // Restore the form: drop the failed exchange and bring the user's
+          // query back into the field so they can retry without retyping.
+          setMessages(nextHistory.slice(0, -1));
+          setInput(trimmed);
+          setError(`${message} Please try again.`);
         }
       } finally {
         setIsStreaming(false);
@@ -192,17 +203,37 @@ export default function Page() {
     }
   }
 
-  function onCancel() {
-    abortRef.current?.abort();
+  function onInputChange(value: string) {
+    setInput(value);
+    // Typing detaches from a previously picked quick prompt.
+    if (selectedQuick) setSelectedQuick(null);
+  }
+
+  function onPickQuick(q: { label: string; query: string }) {
+    if (isStreaming) return;
+    setSelectedQuick(q.label);
+    sendMessage(q.query);
   }
 
   function onReset() {
+    // Cancel any in-flight request, then clear query, response, errors,
+    // loading state, and the selected quick prompt — no full page reload.
     abortRef.current?.abort();
+    abortRef.current = null;
     setMessages([]);
     setError(null);
     setInput("");
+    setSelectedQuick(null);
+    setIsStreaming(false);
     inputRef.current?.focus();
   }
+
+  const canReset =
+    input.trim().length > 0 ||
+    messages.length > 0 ||
+    isStreaming ||
+    error !== null ||
+    selectedQuick !== null;
 
   const isEmpty = messages.length === 0;
   const queryCount = useMemo(
@@ -244,61 +275,76 @@ export default function Page() {
         <div className="mx-auto max-w-5xl px-5 sm:px-8 py-4">
           <form
             onSubmit={onSubmit}
-            className="flex items-stretch gap-2 sm:gap-3"
+            className="flex flex-col sm:flex-row sm:items-stretch gap-2 sm:gap-3"
           >
             <div className="relative flex-1">
-              <SearchGlyph className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-smc-creamFaint" />
+              <SearchGlyph className="absolute left-4 top-[22px] -translate-y-1/2 h-4 w-4 text-smc-creamFaint" />
               <textarea
                 ref={inputRef}
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(e) => onInputChange(e.target.value)}
                 onKeyDown={onKeyDown}
                 rows={1}
                 placeholder="Query operational guidance — credentialing, weather, venue access, fan experience…"
-                className="w-full resize-none rounded-md bg-smc-surface/70 border border-smc-lineStrong pl-11 pr-4 py-3 text-[14px] text-smc-cream placeholder:text-smc-creamFaint focus:outline-none focus:border-smc-gold/60 focus:ring-2 focus:ring-smc-goldGlow transition shadow-innerGold min-h-[46px] max-h-32 leading-snug"
+                className="w-full resize-none rounded-md bg-smc-surface/70 border border-smc-lineStrong pl-11 pr-4 py-3 text-[14px] text-smc-cream placeholder:text-smc-creamFaint focus:outline-none focus:border-smc-gold/70 focus:ring-2 focus:ring-smc-goldGlow transition shadow-innerGold min-h-[46px] max-h-32 leading-snug disabled:opacity-60"
                 disabled={isStreaming}
                 aria-label="Operational query"
               />
             </div>
-            {isStreaming ? (
-              <button
-                type="button"
-                onClick={onCancel}
-                className="shrink-0 rounded-md border border-smc-lineStrong bg-smc-surfaceMuted px-4 text-[12px] font-semibold tracking-[0.16em] uppercase text-smc-creamMuted hover:text-smc-cream hover:border-smc-cream/30 transition"
-              >
-                Cancel
-              </button>
-            ) : (
+            <div className="flex items-stretch gap-2 sm:gap-3">
               <button
                 type="submit"
                 disabled={!canSend}
-                className="shrink-0 rounded-md bg-smc-gold px-5 text-[12px] font-semibold tracking-[0.16em] uppercase text-smc-brand hover:bg-smc-goldBright disabled:opacity-30 disabled:cursor-not-allowed transition shadow-[0_8px_20px_-8px_rgba(212,175,92,0.55)]"
+                aria-busy={isStreaming}
+                className="flex-1 sm:flex-none shrink-0 inline-flex items-center justify-center gap-2 rounded-md bg-smc-gold py-2.5 sm:py-0 px-5 min-w-[124px] text-[12px] font-semibold tracking-[0.16em] uppercase text-smc-brand hover:bg-smc-goldBright disabled:cursor-not-allowed disabled:bg-smc-gold/40 disabled:text-smc-brand/70 transition shadow-[0_8px_20px_-8px_rgba(224,183,94,0.6)]"
               >
-                Query
+                {isStreaming ? (
+                  <>
+                    <Spinner className="h-3.5 w-3.5 text-smc-brand" />
+                    <span>Retrieving…</span>
+                  </>
+                ) : (
+                  "Query"
+                )}
               </button>
-            )}
-            {!isEmpty && !isStreaming ? (
               <button
                 type="button"
                 onClick={onReset}
-                title="Clear session"
-                className="shrink-0 rounded-md border border-smc-lineStrong bg-smc-surfaceMuted px-3 text-smc-creamFaint hover:text-smc-cream hover:border-smc-cream/30 transition"
-                aria-label="Clear session"
+                disabled={!canReset}
+                className="flex-1 sm:flex-none shrink-0 inline-flex items-center justify-center gap-2 rounded-md border border-smc-lineStrong bg-smc-surfaceRaised/70 py-2.5 sm:py-0 px-4 text-[12px] font-semibold tracking-[0.16em] uppercase text-smc-creamMuted hover:text-smc-cream hover:border-smc-gold/50 hover:bg-smc-surfaceRaised disabled:opacity-40 disabled:cursor-not-allowed transition"
+                aria-label="Reset session"
               >
                 <ResetGlyph className="h-3.5 w-3.5" />
+                <span>Reset</span>
               </button>
-            ) : null}
+            </div>
           </form>
 
-          <QuickQueries onPick={sendMessage} disabled={isStreaming} />
+          <QuickQueries
+            onPick={onPickQuick}
+            disabled={isStreaming}
+            selected={selectedQuick}
+          />
         </div>
       </section>
 
       {error ? (
         <div className="mx-auto max-w-5xl w-full px-5 sm:px-8 pt-3">
-          <p className="rounded-md border border-smc-confEsc/30 bg-smc-confEsc/10 px-3 py-2 text-[12px] text-smc-confEsc">
-            {error}
-          </p>
+          <div
+            role="alert"
+            className="flex items-start gap-2.5 rounded-md border border-smc-confEsc/45 bg-smc-confEsc/15 px-3.5 py-2.5 text-[13px] text-smc-cream"
+          >
+            <span
+              aria-hidden
+              className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-smc-confEsc"
+            />
+            <span>
+              <span className="font-semibold text-smc-confEsc">
+                Request failed.
+              </span>{" "}
+              {error}
+            </span>
+          </div>
         </div>
       ) : null}
 
@@ -392,26 +438,37 @@ function Stat({ label, value }: { label: string; value: string }) {
 function QuickQueries({
   onPick,
   disabled,
+  selected,
 }: {
-  onPick: (q: string) => void;
+  onPick: (q: { label: string; query: string }) => void;
   disabled: boolean;
+  selected: string | null;
 }) {
   return (
     <div className="mt-3 flex items-center gap-2 flex-wrap">
-      <span className="text-[10px] tracking-[0.18em] uppercase text-smc-creamDim shrink-0">
+      <span className="text-[10px] tracking-[0.18em] uppercase text-smc-creamFaint shrink-0">
         Common
       </span>
-      {QUICK_QUERIES.map((q) => (
-        <button
-          key={q.label}
-          type="button"
-          onClick={() => onPick(q.query)}
-          disabled={disabled}
-          className="text-[11px] px-2.5 py-1 rounded border border-smc-lineStrong bg-smc-surfaceMuted/60 text-smc-creamMuted hover:text-smc-gold hover:border-smc-gold/45 disabled:opacity-40 disabled:cursor-not-allowed transition"
-        >
-          {q.label}
-        </button>
-      ))}
+      {QUICK_QUERIES.map((q) => {
+        const active = selected === q.label;
+        return (
+          <button
+            key={q.label}
+            type="button"
+            onClick={() => onPick(q)}
+            disabled={disabled}
+            aria-pressed={active}
+            className={[
+              "text-[11px] px-2.5 py-1 rounded border transition disabled:opacity-40 disabled:cursor-not-allowed",
+              active
+                ? "border-smc-gold/70 bg-smc-goldSoft text-smc-goldBright"
+                : "border-smc-lineStrong bg-smc-surfaceMuted/70 text-smc-creamMuted hover:text-smc-gold hover:border-smc-gold/50",
+            ].join(" ")}
+          >
+            {q.label}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -613,16 +670,14 @@ function ResponsePanel({
 
       <div className="px-5 sm:px-7 py-6 smc-prose">
         {parsed.sections.length === 0 && streaming ? (
-          <p className="text-smc-creamFaint italic">
-            Retrieving operational guidance…
-          </p>
+          <WorkingState />
         ) : null}
         <div className="space-y-6">
           {parsed.sections.map((s, i) => (
             <ResponseSection key={i} section={s} />
           ))}
         </div>
-        {streaming ? <Cursor /> : null}
+        {streaming && parsed.sections.length > 0 ? <Cursor /> : null}
         {!streaming && content.length === 0 ? (
           <p className="text-smc-creamFaint italic">No response.</p>
         ) : null}
@@ -690,6 +745,46 @@ function Cursor() {
       aria-hidden
       className="inline-block w-[6px] h-[14px] align-[-2px] ml-0.5 bg-smc-gold animate-pulse"
     />
+  );
+}
+
+function Spinner({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={["animate-spin", className].filter(Boolean).join(" ")}
+      role="status"
+      aria-label="Loading"
+    >
+      <circle
+        cx="8"
+        cy="8"
+        r="6"
+        stroke="currentColor"
+        strokeOpacity="0.25"
+        strokeWidth="2"
+      />
+      <path
+        d="M14 8a6 6 0 0 0-6-6"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function WorkingState() {
+  return (
+    <div className="flex items-center gap-3" aria-live="polite">
+      <Spinner className="h-4 w-4 text-smc-gold" />
+      <span className="text-[13.5px] text-smc-creamMuted">
+        Retrieving guidance…
+      </span>
+      <span className="flex-1 h-px bg-gradient-to-r from-smc-lineGold to-transparent" />
+    </div>
   );
 }
 
