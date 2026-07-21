@@ -2,9 +2,13 @@ export function SMCLogo({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 48 56"
+      width="48"
+      height="56"
+      preserveAspectRatio="xMidYMid meet"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
+      style={{ aspectRatio: "48 / 56" }}
       role="img"
       aria-label="Southern Metro Conference"
     >
