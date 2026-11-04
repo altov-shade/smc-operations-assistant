@@ -1,8 +1,47 @@
-# SMC Operations Assistant
+# SMC Operations Assistant | AI-Powered Sports Operations
+
+**Artificial Intelligence | Sports Operations | Knowledge Management | Business Efficiency**
+
+## Project Overview
+
+The SMC Operations Assistant is an AI-powered knowledge retrieval application developed as a portfolio demonstration for a fictional sports conference.
+
+The project demonstrates how conversational AI can help sports organizations quickly access operational information, locate policies and procedures, and improve everyday workflows.
+
+## The Business Challenge
+
+Sports organizations manage extensive operational information across departments, events, and administrative functions. Finding accurate guidance can require searching multiple documents or contacting colleagues, creating delays when staff need information quickly.
+
+## The Solution
+
+The SMC Operations Assistant provides a conversational interface that allows users to ask questions in everyday language and receive answers grounded in organizational documentation.
+
+The application demonstrates:
+
+- **AI-Powered Information Retrieval:** Find relevant operational guidance using natural-language questions.
+- **Source-Based Responses:** Identify the supporting documents and sections for each answer.
+- **Responsible AI:** Acknowledge when information is unavailable rather than inventing policies.
+- **Operational Efficiency:** Simplify access to procedures and organizational knowledge.
+- **Decision Support:** Help staff locate reliable information while retaining human oversight.
+
+## Business & Technology Focus
+
+**Industry:** Sports, Entertainment & Business Operations
+
+**Technology:** Next.js, TypeScript, Tailwind CSS, Anthropic Claude API
+
+**Disciplines:** Artificial Intelligence, Knowledge Management, Business Operations, Digital Transformation
+
+**Project Lead:** Alto Gary, MBA
+
+**Professional Portfolio:** [altogary.com](https://altogary.com)
+
+---
+
+## Technical Documentation
 
 A lightweight retrieval-style chat assistant for the **fictional** Southern Metro Conference (SMC). Built as a portfolio demo using Next.js (App Router) + the Anthropic Claude API.
 
-> All conference materials in this project are fictional and created for demonstration purposes. No NCAA or real conference branding is used.
 
 ## What it does
 
