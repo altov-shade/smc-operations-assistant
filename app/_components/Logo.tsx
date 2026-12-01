@@ -43,16 +43,3 @@ export function SMCLogo({ className }: { className?: string }) {
     </svg>
   );
 }
-
-export function SMCWordmark() {
-  return (
-    <div className="leading-tight">
-      <p className="text-[10px] tracking-[0.22em] uppercase text-smc-gold font-semibold">
-        Southern Metro Conference
-      </p>
-      <h1 className="font-serif text-lg sm:text-xl text-smc-ink mt-0.5">
-        Operations Assistant
-      </h1>
-    </div>
-  );
-}

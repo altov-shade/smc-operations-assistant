@@ -3,93 +3,126 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --navy: #0b1f3a;
+  --gold: #e0b75e;
+  --ground: #edf0f4;
+  --ink: #0f1b2d;
+  --focus: #2569b8;
 }
 
-html,
-body {
-  height: 100%;
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 9rem;
 }
 
 body {
-  background-color: #132A52;
-  color: #F8F5EE;
-  font-feature-settings: "ss01", "cv11", "cv02";
+  background-color: var(--ground);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(224, 183, 94, 0.38);
-  color: #F8F5EE;
+  background: rgba(224, 183, 94, 0.45);
+  color: var(--ink);
 }
 
-textarea,
-input {
-  font-feature-settings: "ss01", "cv11", "cv02";
+textarea {
+  caret-color: var(--navy);
 }
 
-/* Atmospheric backdrop — single fixed gradient layer */
-.smc-backdrop {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(
-      ellipse 90% 60% at 50% -10%,
-      rgba(224, 183, 94, 0.12),
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse 80% 50% at 10% 100%,
-      rgba(41, 77, 128, 0.55),
-      transparent 60%
-    ),
-    linear-gradient(to bottom, #16305C 0%, #0E2246 100%);
+/* One focus language everywhere: a 2px blue ring with an offset that clears
+   the element on light and navy grounds alike. */
+:where(a, button, textarea, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.on-navy :where(a, button, [tabindex]):focus-visible {
+  outline-color: var(--gold);
 }
 
-/* Subtle dot grid for command-center density */
-.smc-grid::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image: radial-gradient(
-    rgba(238, 242, 250, 0.045) 1px,
-    transparent 1px
-  );
-  background-size: 28px 28px;
-  background-position: 0 0;
-  mask-image: radial-gradient(ellipse at top, black, transparent 70%);
+/* Themed scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b9c3d1 transparent;
+}
+.on-navy,
+.on-navy * {
+  scrollbar-color: #2a4570 transparent;
 }
 
-/* Response prose */
-.smc-prose pre,
-.smc-prose code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+a {
+  text-underline-offset: 3px;
 }
 
-.smc-prose pre {
-  white-space: pre-wrap;
-  word-break: break-word;
-  background: rgba(13, 32, 68, 0.55);
-  border: 1px solid rgba(238, 242, 250, 0.14);
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
-  font-size: 0.85rem;
-  line-height: 1.55;
+/* Signature motion: the access row scans zone by zone while retrieving. */
+@keyframes zone-scan {
+  0%,
+  100% {
+    background-color: #ffffff;
+  }
+  18% {
+    background-color: var(--scan, #e7ebf0);
+  }
+  40% {
+    background-color: #ffffff;
+  }
+}
+.zone-scan {
+  animation: zone-scan 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
-/* Hairline divider helper */
-.smc-divider {
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(212, 175, 92, 0.3),
-    transparent
-  );
-  height: 1px;
+/* A zone fills in when the answer first cites it. */
+@keyframes zone-fill {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.zone-fill {
+  animation: zone-fill 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Section highlight after a citation jump */
+@keyframes section-flash {
+  from {
+    background-color: #fbf4e2;
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.section-flash {
+  animation: section-flash 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.stream-caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zone-scan,
+  .zone-fill,
+  .section-flash,
+  .stream-caret {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
 }

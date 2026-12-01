@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T11:18:58.611925+00:00",
+  "title": "Design System: SMC Operations Assistant",
+  "extensions": {
+    "colorMeta": {
+      "lanyard-navy": {
+        "role": "primary",
+        "displayName": "Lanyard Navy",
+        "tonalRamp": [
+          "#071632",
+          "#0B1F3A",
+          "#13294A",
+          "#1C355C",
+          "#2A4570",
+          "#728197",
+          "#C2CBD9",
+          "#E8EFF9"
+        ]
+      },
+      "lanyard-navy-raised": {
+        "role": "primary",
+        "displayName": "Lanyard Navy Raised"
+      },
+      "lanyard-navy-hover": {
+        "role": "primary",
+        "displayName": "Lanyard Navy Hover"
+      },
+      "lanyard-navy-edge": {
+        "role": "primary",
+        "displayName": "Lanyard Navy Edge"
+      },
+      "shield-gold": {
+        "role": "secondary",
+        "displayName": "Shield Gold",
+        "tonalRamp": [
+          "#2F2202",
+          "#503D10",
+          "#7A5A10",
+          "#9A7B37",
+          "#C1A059",
+          "#E0B75E",
+          "#F0CD82",
+          "#FBF4E2"
+        ]
+      },
+      "shield-gold-bright": {
+        "role": "secondary",
+        "displayName": "Shield Gold Bright"
+      },
+      "gold-ink": {
+        "role": "secondary",
+        "displayName": "Gold Ink"
+      },
+      "gold-wash": {
+        "role": "secondary",
+        "displayName": "Gold Wash"
+      },
+      "shell-text": {
+        "role": "neutral",
+        "displayName": "Shell Text"
+      },
+      "shell-soft": {
+        "role": "neutral",
+        "displayName": "Shell Soft"
+      },
+      "shell-mute": {
+        "role": "neutral",
+        "displayName": "Shell Mute"
+      },
+      "cool-ground": {
+        "role": "neutral",
+        "displayName": "Cool Ground",
+        "tonalRamp": [
+          "#222427",
+          "#3E4043",
+          "#5B5E61",
+          "#7E8084",
+          "#A2A5A8",
+          "#C8CBCE",
+          "#EDF0F4",
+          "#F5F7FA"
+        ]
+      },
+      "laminate": {
+        "role": "neutral",
+        "displayName": "Laminate"
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "#3D4044",
+          "#5A5E63",
+          "#7C8087",
+          "#A0A5AB",
+          "#B9C3D1",
+          "#D6DCE5",
+          "#E7EBF0",
+          "#F5F7FA"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Rule Soft"
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#050B17",
+          "#0F1B2D",
+          "#36465F",
+          "#56667F",
+          "#778190",
+          "#9DA5B1",
+          "#C5CBD4",
+          "#EAEFF6"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2"
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3"
+      },
+      "zone-ops": {
+        "role": "tertiary",
+        "displayName": "OPS Goldenrod",
+        "tonalRamp": [
+          "#150800",
+          "#332000",
+          "#553A00",
+          "#7B5600",
+          "#B8860B",
+          "#C79D4D",
+          "#E7C588",
+          "#FFEBBB"
+        ]
+      },
+      "zone-wx": {
+        "role": "tertiary",
+        "displayName": "WX Signal Blue",
+        "tonalRamp": [
+          "#000A21",
+          "#052448",
+          "#134073",
+          "#2569B8",
+          "#4A82C8",
+          "#7CA7DE",
+          "#AECDF6",
+          "#DBF1FF"
+        ]
+      },
+      "zone-crd": {
+        "role": "tertiary",
+        "displayName": "CRD Brick",
+        "tonalRamp": [
+          "#1F0000",
+          "#440E01",
+          "#6F220C",
+          "#9E3718",
+          "#BF4420",
+          "#E38970",
+          "#FDB7A3",
+          "#FFE1D2"
+        ]
+      },
+      "zone-fan": {
+        "role": "tertiary",
+        "displayName": "FAN Teal",
+        "tonalRamp": [
+          "#00100C",
+          "#002C25",
+          "#004B41",
+          "#076D5F",
+          "#1E9A88",
+          "#64B6A7",
+          "#9CD9CC",
+          "#CBFAF0"
+        ]
+      },
+      "zone-on-dark": {
+        "role": "tertiary",
+        "displayName": "Zone On (navy)"
+      },
+      "zone-on-light": {
+        "role": "tertiary",
+        "displayName": "Zone On (white)"
+      },
+      "conf-high": {
+        "role": "status",
+        "displayName": "Confidence High",
+        "tonalRamp": [
+          "#001005",
+          "#022C18",
+          "#104C2E",
+          "#1F7A4D",
+          "#4B9169",
+          "#7FB393",
+          "#B0D5BD",
+          "#DDF6E5"
+        ]
+      },
+      "conf-medium": {
+        "role": "status",
+        "displayName": "Confidence Medium",
+        "tonalRamp": [
+          "#130900",
+          "#312100",
+          "#523C09",
+          "#7A5A10",
+          "#977C48",
+          "#B7A27B",
+          "#D8C9AD",
+          "#F7EDDB"
+        ]
+      },
+      "conf-low": {
+        "role": "status",
+        "displayName": "Confidence Low",
+        "tonalRamp": [
+          "#1A0400",
+          "#3D1800",
+          "#642F04",
+          "#9A4A07",
+          "#B26D41",
+          "#CD9777",
+          "#E9C1AA",
+          "#FDF0E1"
+        ]
+      },
+      "conf-escalate": {
+        "role": "status",
+        "displayName": "Escalate",
+        "tonalRamp": [
+          "#210000",
+          "#490402",
+          "#76150D",
+          "#B42318",
+          "#CB5647",
+          "#E3887B",
+          "#FAB8AD",
+          "#FDECEA"
+        ]
+      },
+      "conf-low-wash": {
+        "role": "status",
+        "displayName": "Low Wash"
+      },
+      "conf-escalate-wash": {
+        "role": "status",
+        "displayName": "Escalate Wash"
+      },
+      "chart-high": {
+        "role": "status",
+        "displayName": "Chart High"
+      },
+      "chart-medium": {
+        "role": "status",
+        "displayName": "Chart Medium",
+        "tonalRamp": [
+          "#150800",
+          "#332000",
+          "#553B00",
+          "#7A5700",
+          "#A37900",
+          "#E5AE00",
+          "#EFC464",
+          "#FFEA9D"
+        ]
+      },
+      "chart-low": {
+        "role": "status",
+        "displayName": "Chart Low",
+        "tonalRamp": [
+          "#1B0300",
+          "#3E1700",
+          "#652E00",
+          "#904700",
+          "#BF650B",
+          "#D9730D",
+          "#FFB886",
+          "#FFE1B9"
+        ]
+      },
+      "chart-escalate": {
+        "role": "status",
+        "displayName": "Chart Escalate"
+      },
+      "focus-ring": {
+        "role": "status",
+        "displayName": "Focus Ring"
+      },
+      "rail-active-fill": {
+        "role": "primary",
+        "displayName": "Rail Active Fill"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "View titles and the Q number on each answer."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Open manual title in Sources."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel titles in condensed caps; also action numerals, phone wordmark, log Q numbers, zone-tile codes."
+      },
+      "zone-code": {
+        "displayName": "Zone Code",
+        "purpose": "Printed zone codes in access-row boxes and zone tiles."
+      },
+      "body-action": {
+        "displayName": "Body Action",
+        "purpose": "Numbered 'Do this' actions, read first."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading prose and manual sections, max 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Section labels inside answers and confidence stamps."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Timestamps, latency, counts, badges, tab labels, table headers; the 13px floor."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(11,31,58,0.06), 0 6px 18px -10px rgba(11,31,58,0.22)",
+        "purpose": "Answer cards, session panels, sources library."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 4px rgba(11,31,58,0.08), 0 14px 32px -14px rgba(11,31,58,0.32)",
+        "purpose": "Floating layers only (chart tooltip)."
+      },
+      {
+        "name": "bar",
+        "value": "0 -1px 0 rgba(11,31,58,0.06), 0 -8px 20px -14px rgba(11,31,58,0.3)",
+        "purpose": "Fixed phone tab bar, casting upward."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "House easing for every transition and keyframe."
+      },
+      {
+        "name": "state-color",
+        "value": "200ms",
+        "purpose": "Hover and active color changes."
+      },
+      {
+        "name": "zone-scan",
+        "value": "1.6s loop, 160ms stagger per zone",
+        "purpose": "Empty access-row boxes pulse a 20% zone tint while retrieving."
+      },
+      {
+        "name": "zone-fill",
+        "value": "420ms clip-path inset(100% 0 0 0) to inset(0)",
+        "purpose": "A cited zone fills upward as the answer streams; never on remount."
+      },
+      {
+        "name": "section-flash",
+        "value": "1.8s gold-wash to transparent",
+        "purpose": "Highlights a manual section after a citation jump."
+      },
+      {
+        "name": "chart-grow",
+        "value": "500ms",
+        "purpose": "Session chart bars and segments resize."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "All keyframe animations off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Ask)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Submits the query; Lanyard Navy, 50px.",
+      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 20 20\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><circle cx=\"8.75\" cy=\"8.75\" r=\"5.25\"/><path d=\"M12.75 12.75 17 17\"/></svg>Ask</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;min-width:132px;padding:0 24px;border:0;border-radius:8px;background:#0B1F3A;color:#fff;font:600 16px Barlow,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);}.ds-btn-primary:hover{background:#1C355C;}.ds-btn-primary:focus-visible{outline:2px solid #2569B8;outline-offset:2px;}.ds-btn-primary:disabled{background:#fff;border:2px solid rgba(11,31,58,0.25);color:rgba(11,31,58,0.55);cursor:not-allowed;}"
+    },
+    {
+      "name": "Secondary Button (Reset)",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Aborts and clears; laminate with a strong rule border.",
+      "html": "<button class=\"ds-btn-secondary\"><svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10a6 6 0 1 0 1.8-4.3\"/><path d=\"M4 3.5v3.2h3.2\"/></svg>Reset</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 16px;border:2px solid #B9C3D1;border-radius:8px;background:#fff;color:#0F1B2D;font:600 15px Barlow,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);}.ds-btn-secondary:hover{border-color:#0B1F3A;}.ds-btn-secondary:focus-visible{outline:2px solid #2569B8;outline-offset:2px;}"
+    },
+    {
+      "name": "Query Field",
+      "kind": "input",
+      "refersTo": "query-field",
+      "description": "The operational question field with inset search icon.",
+      "html": "<label class=\"ds-query\"><svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><circle cx=\"8.75\" cy=\"8.75\" r=\"5.25\"/><path d=\"M12.75 12.75 17 17\"/></svg><textarea rows=\"1\" placeholder=\"Ask about weather, credentials, venue access, fan services...\"></textarea></label>",
+      "css": ".ds-query{position:relative;display:block;}.ds-query svg{position:absolute;left:14px;top:15px;color:#56667F;pointer-events:none;}.ds-query textarea{display:block;width:100%;min-height:50px;resize:none;box-sizing:border-box;padding:12px 14px 12px 44px;border:2px solid #B9C3D1;border-radius:8px;background:#fff;color:#0F1B2D;caret-color:#0B1F3A;font:400 16px/1.4 Barlow,ui-sans-serif,system-ui,sans-serif;transition:border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);}.ds-query textarea::placeholder{color:#56667F;}.ds-query textarea:hover{border-color:#9AA7BA;}.ds-query textarea:focus{outline:none;border-color:#0B1F3A;}"
+    },
+    {
+      "name": "Situation Chip",
+      "kind": "chip",
+      "refersTo": "chip-situation",
+      "description": "Common-situation quick query, led by its zone swatch.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-sw\" style=\"background:#2569B8\"></span>Lightning protocol</button><button class=\"ds-chip\"><span class=\"ds-sw\" style=\"background:#BF4420\"></span>Lost credential</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;}.ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px 0 12px;border:1px solid #B9C3D1;border-radius:9999px;background:#fff;color:#0F1B2D;font:600 14px Barlow,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);}.ds-chip:hover{border-color:#0B1F3A;}.ds-chip[aria-pressed=true]{background:#0B1F3A;border-color:#0B1F3A;color:#fff;}.ds-sw{width:10px;height:10px;border-radius:3px;}.ds-chip:focus-visible{outline:2px solid #2569B8;outline-offset:2px;}"
+    },
+    {
+      "name": "Access Row",
+      "kind": "custom",
+      "refersTo": "zone-box",
+      "description": "Signature: four zone boxes, filled where the answer cites that manual.",
+      "html": "<div class=\"ds-access\" role=\"img\" aria-label=\"Sources used: Operations Manual, Weather &amp; Emergency\"><span class=\"ds-zb\" style=\"background:#B8860B;color:#0B1F3A\">OPS</span><span class=\"ds-zb\" style=\"background:#2569B8;color:#fff\">WX</span><span class=\"ds-zb ds-zb-off\">CRD</span><span class=\"ds-zb ds-zb-off\">FAN</span></div>",
+      "css": ".ds-access{display:flex;gap:4px;}.ds-zb{display:grid;place-items:center;width:52px;height:34px;border-radius:5px;font:700 19px/1 'Barlow Condensed',Barlow,ui-sans-serif,sans-serif;letter-spacing:0.02em;box-sizing:border-box;}.ds-zb-off{background:#fff;border:1px solid #B9C3D1;color:#56667F;}"
+    },
+    {
+      "name": "Confidence Stamp",
+      "kind": "chip",
+      "refersTo": "confidence-stamp-high",
+      "description": "Solid stamp with bar-count glyph and word.",
+      "html": "<div class=\"ds-stamps\"><span class=\"ds-stamp\" style=\"background:#1F7A4D\"><i class=\"ds-bars\"><b></b><b></b><b></b></i>High confidence</span><span class=\"ds-stamp\" style=\"background:#7A5A10\"><i class=\"ds-bars\"><b></b><b></b><b class=\"off\"></b></i>Medium confidence</span><span class=\"ds-stamp\" style=\"background:#9A4A07\"><i class=\"ds-bars\"><b></b><b class=\"off\"></b><b class=\"off\"></b></i>Low confidence</span><span class=\"ds-stamp\" style=\"background:#B42318\"><svg viewBox=\"0 0 20 20\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 3 18 17H2Z\"/><path d=\"M10 8v4M10 14.5v.01\"/></svg>Escalate</span></div>",
+      "css": ".ds-stamps{display:flex;flex-wrap:wrap;gap:8px;}.ds-stamp{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:6px;color:#fff;font:600 15px/1 'Barlow Condensed',Barlow,ui-sans-serif,sans-serif;letter-spacing:0.04em;text-transform:uppercase;}.ds-bars{display:inline-flex;align-items:flex-end;gap:2px;}.ds-bars b{width:4px;border-radius:1px;background:currentColor;}.ds-bars b:nth-child(1){height:6px}.ds-bars b:nth-child(2){height:9px}.ds-bars b:nth-child(3){height:12px}.ds-bars b.off{opacity:0.35;}"
+    },
+    {
+      "name": "Answer Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Laminate card: Q number, query, then numbered actions.",
+      "html": "<article class=\"ds-card\"><header><span class=\"ds-q\">Q02</span><p>What is the lightning protocol during a championship event?</p></header><section><h3 class=\"ds-label\">Do this</h3><ol><li><span>1</span>Pause competition immediately if lightning is detected within an eight-mile radius.</li><li><span>2</span>Direct fans to covered concourse areas.</li></ol></section></article>",
+      "css": ".ds-card{max-width:520px;overflow:hidden;border:1px solid #D6DCE5;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(11,31,58,0.06),0 6px 18px -10px rgba(11,31,58,0.22);font-family:Barlow,ui-sans-serif,system-ui,sans-serif;color:#0F1B2D;}.ds-card header{display:flex;gap:16px;align-items:flex-start;padding:16px 24px 14px;border-bottom:1px solid #E7EBF0;}.ds-q{font:700 30px/0.85 'Barlow Condensed',Barlow,sans-serif;color:#0B1F3A;}.ds-card header p{margin:0;font-weight:600;font-size:17px;line-height:1.35;}.ds-card section{padding:20px 24px;}.ds-label{margin:0;font:600 14px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:0.06em;text-transform:uppercase;color:#36465F;}.ds-card ol{list-style:none;margin:8px 0 0;padding:0;}.ds-card li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 0;border-top:1px solid #E7EBF0;font-weight:500;font-size:16.5px;line-height:1.45;}.ds-card li:first-child{border-top:0;}.ds-card li span{font:700 19px/1.2 'Barlow Condensed',Barlow,sans-serif;color:#0B1F3A;}"
+    },
+    {
+      "name": "Text Action",
+      "kind": "button",
+      "refersTo": "text-action",
+      "description": "Inline action in navy, never a zone color.",
+      "html": "<button class=\"ds-text-action\">Open session view<svg viewBox=\"0 0 20 20\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m8 5 5 5-5 5\"/></svg></button>",
+      "css": ".ds-text-action{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#1C355C;font:600 14px Barlow,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);}.ds-text-action:hover{background:#F5F7FA;}.ds-text-action:focus-visible{outline:2px solid #2569B8;outline-offset:2px;}"
+    },
+    {
+      "name": "Navy Rail",
+      "kind": "nav",
+      "refersTo": "nav-rail",
+      "description": "Desktop lanyard rail with three destinations.",
+      "html": "<nav class=\"ds-rail\"><p class=\"ds-mark\">SMC</p><a class=\"ds-ri\" aria-current=\"page\" href=\"#\">Workspace</a><a class=\"ds-ri\" href=\"#\">Sources</a><a class=\"ds-ri\" href=\"#\">Session<span class=\"ds-badge\">2</span></a></nav>",
+      "css": ".ds-rail{width:264px;padding:24px 12px;background:#0B1F3A;font-family:Barlow,ui-sans-serif,system-ui,sans-serif;}.ds-mark{margin:0 8px 24px;font:700 21px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:0.04em;color:#E0B75E;}.ds-ri{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:#C3CEDF;font-weight:600;font-size:15.5px;text-decoration:none;transition:background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),color 200ms cubic-bezier(0.16, 1, 0.3, 1);}.ds-ri:hover{background:#13294A;color:#fff;}.ds-ri[aria-current=page]{background:rgba(224,183,94,0.16);color:#F0CD82;}.ds-ri:focus-visible{outline:2px solid #E0B75E;outline-offset:2px;}.ds-badge{margin-left:auto;padding:2px 6px;border-radius:6px;background:#2A4570;color:#fff;font-size:13.5px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Credential Zones",
+    "overview": "The four SMC manuals are four access zones, and every answer is read the way event staff read a credential: which zones does it open, and how sure is it. A navy lanyard shell (rail, top bar, shield) holds laminate-white working panels on a cool gray ground. Inside the panels everything is flat: 1px rules, solid fills, printed codes. Color is spent almost entirely on meaning: four zone colors that mark which manual backs a line, and four confidence stamps that say how much to trust it.\n\nThe system is dense but built for arm's length on a phone in the sun. Barlow Condensed caps carry codes, numerals and headings; Barlow carries reading text. Touch targets sit at 44px and up, numerals are tabular, and every state that color signals is also printed as a word, a code or a bar count.\n\nConfirmed rejections from the direction: the dark-navy SaaS dashboard with glowing cards, and the chat transcript. No gradients, no glow.",
+    "keyCharacteristics": [
+      "Navy lanyard shell around laminate-white panels on a cool gray ground.",
+      "Four zone colors, always printed beside their code (OPS, WX, CRD, FAN).",
+      "Solid confidence stamps with a bar-count glyph and a word.",
+      "Barlow Condensed caps for codes, numerals and headings; Barlow for reading.",
+      "Flat fields, 1px rules, soft navy-tinted shadows only on cards and floating layers."
+    ],
+    "rules": [
+      {
+        "name": "The Marks-Not-Text Rule",
+        "body": "Zone colors are marks only: fills, swatches, bars, bands. They are never a text color. A zone is named in ink beside its swatch, or in the zone's `on` color printed on its own fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never-Color-Alone Rule",
+        "body": "Every zone appears with its printed code; every confidence level appears with its bar count or alert glyph and its word.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold-on-Navy Rule",
+        "body": "Shield Gold is a mark on the navy shell. On light surfaces, gold text is Gold Ink on Gold Wash and nothing brighter.",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensed-for-Codes Rule",
+        "body": "Barlow Condensed is for codes, numerals, stamps and short headings. Sentences, questions and actions are always in Barlow.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Field Rule",
+        "body": "Inside a card, separation is a 1px rule or a Tint fill, never a nested shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** print every zone with its code, and put zone color only on marks (boxes, swatches, bars, the manual band).",
+      "**Do** set text on a zone fill in that zone's `on` color: Lanyard Navy on OPS and FAN, white on WX and CRD.",
+      "**Do** print inline text actions and the retrieving spinner in lanyard-navy-hover, never in a zone color.",
+      "**Do** show confidence as a solid stamp with white text plus its bar-count or alert glyph and its word.",
+      "**Do** keep the navy shell around laminate panels on Cool Ground, with 1px rules and the Card shadow as the only depth inside the workspace.",
+      "**Do** keep touch targets at 44px or more (50px in the query bar) and use the single focus ring: 2px focus-ring blue, 2px offset, gold on navy.",
+      "**Do** animate with the house ease-out (cubic-bezier(0.16, 1, 0.3, 1)) from a visible default, and switch every animation off under reduced motion."
+    ],
+    "donts": [
+      "**Don't** use a zone color as a text color.",
+      "**Don't** signal zone or confidence by color alone.",
+      "**Don't** use gradients or glow, or turn the workspace back into a dark-navy dashboard of glowing cards or a chat transcript.",
+      "**Don't** set Shield Gold as text on a light surface; use Gold Ink on Gold Wash.",
+      "**Don't** use the chart-* Medium and Low colors as stamp or text grounds; they fail white text.",
+      "**Don't** put synthetic operational metrics in charts; session data only."
+    ]
+  }
+}
