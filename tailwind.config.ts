@@ -5,66 +5,71 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: [
-          "ui-sans-serif",
-          "system-ui",
-          "-apple-system",
-          "Segoe UI",
-          "Roboto",
-          "sans-serif",
-        ],
-        display: ["var(--font-display)", "Georgia", "serif"],
-        serif: ["Georgia", "'Times New Roman'", "ui-serif", "serif"],
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        cond: ["var(--font-cond)", "var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
-        smc: {
-          // Canvas / surfaces — lighter navy for readability, still clearly navy
-          canvas: "#132A52",
-          canvasDeep: "#0D2044",
-          surface: "#20406E",
-          surfaceRaised: "#294D80",
-          surfaceMuted: "#1A3560",
-          // Lines — stronger so cards/borders separate from the background
-          line: "rgba(238, 242, 250, 0.14)",
-          lineStrong: "rgba(238, 242, 250, 0.26)",
-          lineGold: "rgba(224, 183, 94, 0.32)",
-          lineGoldStrong: "rgba(224, 183, 94, 0.52)",
-          // Cream text — brighter for contrast
-          cream: "#F8F5EE",
-          creamMuted: "rgba(248, 245, 238, 0.88)",
-          creamFaint: "rgba(248, 245, 238, 0.66)",
-          creamDim: "rgba(248, 245, 238, 0.48)",
-          // Gold — brightened so it stays legible as an accent, not low-contrast text
-          gold: "#E0B75E",
-          goldBright: "#F0CD82",
-          goldDeep: "#B8912F",
-          goldSoft: "rgba(224, 183, 94, 0.14)",
-          goldGlow: "rgba(224, 183, 94, 0.30)",
-          // Heritage navy (used in shield + buttons)
-          brand: "#0B1F3A",
-          brandDeep: "#071632",
-          // Status colors
-          confHigh: "#7AD7A5",
-          confMed: "#D4AF5C",
-          confLow: "#E8B86B",
-          confEsc: "#E58A7E",
-          // Legacy aliases retained for compatibility
-          ink: "#0F172A",
-          steel: "#1F2937",
-          slate: "#334155",
-          fog: "#F8FAFC",
-          brandSoft: "#1B355C",
-          goldSoftHex: "#F3E8C9",
-          accent: "#D4AF5C",
-          accentSoft: "#F3E8C9",
+        // Lanyard shell
+        navy: {
+          950: "#071632",
+          900: "#0B1F3A",
+          800: "#13294A",
+          700: "#1C355C",
+          600: "#2A4570",
+        },
+        gold: {
+          DEFAULT: "#E0B75E",
+          bright: "#F0CD82",
+          ink: "#7A5A10", // gold for text on light surfaces
+          wash: "#FBF4E2",
+        },
+        // Text on the navy shell
+        shell: {
+          text: "#FFFFFF",
+          soft: "#C3CEDF",
+          mute: "#93A3BC",
+          line: "rgba(255,255,255,0.12)",
+        },
+        // Laminate working surfaces
+        ground: "#EDF0F4",
+        panel: "#FFFFFF",
+        tint: "#F5F7FA",
+        line: {
+          DEFAULT: "#D6DCE5",
+          soft: "#E7EBF0",
+          strong: "#B9C3D1",
+        },
+        ink: {
+          DEFAULT: "#0F1B2D",
+          2: "#36465F",
+          3: "#56667F",
+        },
+        // Access zones (marks only, never text)
+        zone: {
+          ops: "#B8860B",
+          wx: "#2569B8",
+          crd: "#BF4420",
+          fan: "#1E9A88",
+        },
+        // Confidence / status (always with icon + label)
+        conf: {
+          high: "#1F7A4D",
+          highWash: "#E6F4EC",
+          med: "#7A5A10",
+          medWash: "#FBF4E2",
+          low: "#9A4A07",
+          lowWash: "#FDF0E1",
+          esc: "#B42318",
+          escWash: "#FDECEA",
         },
       },
       boxShadow: {
-        panel: "0 1px 0 rgba(212,175,92,0.06), 0 24px 60px -20px rgba(0,0,0,0.5)",
-        panelHover:
-          "0 1px 0 rgba(212,175,92,0.10), 0 30px 70px -20px rgba(0,0,0,0.6)",
-        innerGold: "inset 0 1px 0 rgba(212,175,92,0.10)",
+        card: "0 1px 2px rgba(11,31,58,0.06), 0 6px 18px -10px rgba(11,31,58,0.22)",
+        lift: "0 2px 4px rgba(11,31,58,0.08), 0 14px 32px -14px rgba(11,31,58,0.32)",
+        bar: "0 -1px 0 rgba(11,31,58,0.06), 0 -8px 20px -14px rgba(11,31,58,0.3)",
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
     },
   },

@@ -140,14 +140,35 @@ The app is a single page at `/`. To link it from another dashboard, add a card t
 ```
 app/
   api/chat/route.ts      Streaming chat endpoint (Anthropic SDK)
-  layout.tsx             Root layout
-  page.tsx               Chat UI
-  globals.css            Tailwind + base styles
+  layout.tsx             Root layout, Barlow / Barlow Condensed fonts
+  page.tsx               Reads the manuals at build time, renders the app
+  globals.css            Tailwind, focus, selection, motion
+  _components/           Workspace, Sources and Session views (OpsApp.tsx is the shell)
+  _lib/                  Zone model, response parsing, build-time manual reader
 lib/
   system-prompt.ts       SMC system instructions
   knowledge-base.ts      Loads + composes knowledge-base/*.md into one block
 knowledge-base/          Authoritative SMC operational docs (markdown)
 ```
+
+## Interface
+
+The UI follows the **Credential Zones** design: each manual is an access zone (OPS, WX, CRD, FAN), and every answer shows which zones it drew on, its confidence, and clickable citations into the Sources library. The design system is recorded in `DESIGN.md`; product context is in `PRODUCT.md`.
+
+- **Workspace**: query bar, common situations, newest answer first, actions before sources.
+- **Sources**: the four manuals and their sections, with per-section citation counts for the session.
+- **Session**: manuals cited, confidence mix, section coverage and a query log, built only from this browser session.
+
+## Release checklist: live API verification
+
+The redesign was verified locally with a browser-side mock of `/api/chat`, because the local preview had no access to the API key. Before merging or publishing, verify on a Vercel **Preview** deployment of the branch (Preview holds `ANTHROPIC_API_KEY`; Development currently does not):
+
+1. Each common query and one free-text question returns a streamed answer.
+2. The access row scans while retrieving and fills the zones the answer cites.
+3. Confidence stamps match the `CONFIDENCE:` value in the response.
+4. Every citation opens the matching section in Sources.
+5. Session charts and the query log match the answers given.
+6. An out-of-scope question returns the "I do not know based on the currently provided SMC documentation." response.
 
 ## Notes
 

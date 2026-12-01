@@ -1,11 +1,18 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
+const body = Barlow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const cond = Barlow_Condensed({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
-  variable: "--font-display",
+  variable: "--font-cond",
   display: "swap",
 });
 
@@ -15,13 +22,20 @@ export const metadata: Metadata = {
     "Operational intelligence for Southern Metro Conference championship and event staff. Fictional portfolio demo.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0B1F3A",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={display.variable}>
+    <html lang="en" className={`${body.variable} ${cond.variable}`}>
       <body>{children}</body>
     </html>
   );

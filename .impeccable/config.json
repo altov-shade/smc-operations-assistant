@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "georgia",
+        "files": [
+          "app/_components/Logo.tsx"
+        ],
+        "createdAt": "2026-12-01T11:17:58.115Z",
+        "reason": "Agent judgment: Georgia is the SMC shield's lettering, a binding brand asset per PRODUCT.md Brand Commitments and DESIGN.md (recorded as brand asset, not a system face)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-01T11:18:20.586Z",
+        "reason": "Agent judgment: unchosen decision-round sketch (Varsity Letterman) kept as the round's spent hand; never shipped"
+      }
+    ]
+  }
+}
